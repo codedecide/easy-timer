@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EasyTimer</title>
+    <meta name="manifest.type" content="browser_action" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>EasyTimer</h1>
+      </header>
+
+      <div class="quick-presets">
+        <button type="button" class="preset-btn btn-5min" data-min="5">
+          <span class="icon">⚡</span>
+          5 Minute Timer
+        </button>
+        <button type="button" class="preset-btn btn-pomodoro" data-min="25">
+          <span class="icon">🍅</span>
+          Pomodoro Timer (25m)
+        </button>
+      </div>
+      
+      <div class="create-timer-form">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="title" placeholder="Timer Name" />
+        </div>
+
+        <div class="form-group time-inputs">
+          <div>
+            <label>Hrs</label>
+            <input type="number" id="hours" min="0" value="0" />
+          </div>
+          <div>
+            <label>Mins</label>
+            <input type="number" id="minutes" min="0" value="0" />
+          </div>
+          <div>
+            <label>Secs</label>
+            <input type="number" id="seconds" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>When Finished</label>
+          <select id="onComplete">
+            <option value="stop">Stop Timer</option>
+            <option value="restart">Restart Timer</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Sound</label>
+          <select id="sound">
+            <option value="none">None</option>
+            <option value="beep" selected>Beep</option>
+            <option value="bell">Bell</option>
+            <option value="digital">Digital</option>
+            <option value="alarm">Alarm</option>
+          </select>
+          <div class="checkbox-group">
+            <input type="checkbox" id="repeatSound" checked />
+            <label for="repeatSound">Repeat</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Scope</label>
+          <select id="scope">
+            <option value="tab">Current Tab Only</option>
+            <option value="site">Current Site</option>
+          </select>
+        </div>
+
+        <button id="createBtn">Create Timer</button>
+      </div>
+
+      <div class="timer-list" id="timerList">
+        <!-- Existing timers will be listed here -->
+      </div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

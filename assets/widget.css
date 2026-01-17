@@ -1,0 +1,263 @@
+#easy-timer-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483647; /* Max z-index */
+    pointer-events: none;
+    width: 100vw;
+    height: 100vh;
+}
+
+.easy-timer-widget {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(14, 165, 233, 0.2);
+    border-radius: 8px; /* Slightly tighter radius */
+    padding: 8px 10px; /* Reduced padding */
+    width: auto;
+    color: #334155;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    pointer-events: auto;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    /* Ensure title badge can position absolutely relative to this */
+    position: absolute; 
+    /* margin-top: 10px; - Removed to fix drag coordinate calculations */
+}
+
+.easy-timer-widget:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    border-color: rgba(14, 165, 233, 0.4);
+}
+
+.easy-timer-widget.warning {
+    border-color: #fca5a5;
+    background: rgba(254, 242, 242, 0.95);
+    box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.1);
+}
+
+.easy-timer-widget.expired {
+    border-color: #ef4444;
+    animation: pulse 1s infinite;
+}
+
+/* Replaced timer-header with timer-title-badge */
+.timer-title-badge {
+    position: absolute;
+    top: -10px;
+    left: 8px;
+    background: #0ea5e9;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(14, 165, 233, 0.3);
+    white-space: nowrap;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: move; /* Badge is draggable */
+    z-index: 10;
+}
+
+.close-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #94a3b8;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    padding: 0; /* Clear padding to center SVG */
+    border-radius: 50%;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    z-index: 10;
+}
+
+.close-btn:hover {
+    color: #ef4444;
+    background: #fee2e2;
+    border-color: #fca5a5;
+    transform: translateY(-1px);
+}
+
+@font-face {
+    font-family: 'clockicons';
+    src: url('./clockicons.woff2') format('woff2'), url('./clockicons.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Row layout */
+.timer-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: move; /* Make the whole body draggable */
+}
+
+.timer-display {
+    font-size: 20px; /* Slightly smaller */
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-family: clockicons, sans-serif;
+    /* font-family: 'Segoe UI', system-ui, sans-serif; */
+    text-align: left;
+    margin: 0;
+    color: #0ea5e9;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(14, 165, 233, 0.1);
+    line-height: 1;
+}
+
+.warning .timer-display,
+.expired .timer-display {
+    color: #ef4444;
+    text-shadow: none;
+}
+
+.warning .timer-title-badge,
+.expired .timer-title-badge {
+    background: #ef4444;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+.warning .toggle-btn,
+.expired .toggle-btn {
+    color: #ef4444;
+    border-color: #fca5a5;
+    background: #fef2f2;
+}
+
+.warning .toggle-btn:hover,
+.expired .toggle-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.timer-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.control-btn {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    color: #475569;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    font-size: 10px; /* Smaller icons */
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+    transform: translateY(-1px);
+}
+
+.reset-btn {
+    color: #64748b; /* Slate-500 */
+    background: #f1f5f9; /* Slate-100 */
+    border-color: #cbd5e1; /* Slate-300 */
+}
+
+.reset-btn:hover {
+    background: #e2e8f0; /* Slate-200 */
+    color: #475569; /* Slate-600 */
+    border-color: #94a3b8; /* Slate-400 */
+}
+
+.edit-btn {
+    color: #64748b; /* Slate-500 */
+    background: #f1f5f9; /* Slate-100 */
+    border-color: #cbd5e1; /* Slate-300 */
+}
+
+.edit-btn:hover {
+    background: #e2e8f0; /* Slate-200 */
+    color: #475569; /* Slate-600 */
+    border-color: #94a3b8; /* Slate-400 */
+}
+
+.toggle-btn {
+    color: #0ea5e9;
+    background: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.toggle-btn:hover {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.edit-time-inputs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.edit-input {
+    width: 24px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #cbd5e1;
+    color: #334155;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    text-align: center;
+    padding: 0;
+    -moz-appearance: textfield;
+}
+
+.edit-input::-webkit-outer-spin-button,
+.edit-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: #0ea5e9;
+    color: #0ea5e9;
+}
+
+.edit-btn.saving {
+    color: #10b981; /* Emerald-500 */
+    background: #ecfdf5; /* Emerald-50 */
+    border-color: #a7f3d0; /* Emerald-200 */
+}
+
+.edit-btn.saving:hover {
+    background: #d1fae5; /* Emerald-100 */
+    color: #059669; /* Emerald-600 */
+    border-color: #6ee7b7; /* Emerald-300 */
+}

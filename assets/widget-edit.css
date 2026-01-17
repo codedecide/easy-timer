@@ -1,0 +1,55 @@
+.edit-time-inputs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.edit-input {
+    width: 24px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #0ea5e9;
+    color: #0ea5e9;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    -moz-appearance: textfield;
+    animation: none;
+    opacity: 1;
+}
+
+@keyframes blink-text {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.edit-input::-webkit-outer-spin-button,
+.edit-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-bottom-color: #0284c7;
+    border-bottom-width: 2px;
+    animation: blink-text 1s infinite;
+    opacity: 1;
+}
+
+
+.saving {
+    color: #10b981; /* Emerald-500 */
+    background: #ecfdf5; /* Emerald-50 */
+    border-color: #a7f3d0; /* Emerald-200 */
+}
+
+.saving:hover {
+    background: #d1fae5; /* Emerald-100 */
+    color: #059669; /* Emerald-600 */
+    border-color: #6ee7b7; /* Emerald-300 */
+}

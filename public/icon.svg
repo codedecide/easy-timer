@@ -1,0 +1,67 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 表盘轻微体积感的径向渐变 -->
+    <radialGradient id="dialGradient" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E3E6F2" />
+    </radialGradient>
+
+    <!-- 进度弧高饱和强调色渐变（青色系） -->
+    <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D2FF" />
+      <stop offset="100%" stop-color="#00BFA5" />
+    </linearGradient>
+  </defs>
+
+  <!-- 轻微外发光，用于暗底可读性提升（非粗边框） -->
+  <circle
+    cx="64" cy="64" r="58"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-opacity="0.55"
+    stroke-width="4"
+  />
+
+  <!-- 主表盘：半径 56px，直径约 112px，四周约 8px 安全边距 -->
+  <circle
+    cx="64" cy="64" r="56"
+    fill="url(#dialGradient)"
+    stroke="#CBD2E8"
+    stroke-width="1.5"
+  />
+
+  <!-- 底轨：低对比中性色，全圆轨道 -->
+  <circle
+    cx="64" cy="64" r="38"
+    fill="none"
+    stroke="#D5D9E8"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+
+  <!-- 进度弧：高饱和青色，圆角线帽，从顶部开始顺时针 -->
+  <!-- 圆周约 2πr ≈ 238.8，此处展示约 70% 长度的进度弧 -->
+  <circle
+    cx="64" cy="64" r="38"
+    fill="none"
+    stroke="url(#progressGradient)"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-dasharray="167 999"
+    transform="rotate(-90 64 64)"
+  />
+
+  <!-- 指针线条：加强「计时/倒计时」语义 -->
+  <line
+    x1="64" y1="64" x2="85" y2="43"
+    stroke="#344675"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+
+  <!-- 中心圆点：呼应指针颜色，简洁聚焦 -->
+  <circle
+    cx="64" cy="64" r="4"
+    fill="#344675"
+  />
+</svg>
